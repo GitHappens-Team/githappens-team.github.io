@@ -26,7 +26,7 @@ export function displayName(username: string): string {
 	return rest.length ? `${first[0]}. ${rest.join(" ")}` : first;
 }
 
-export type Role = "Responsabile" | "Amministratore" | "Verificatore" | "Redattore" | "Analista" | "Progettista";
+export type Role = "Responsabile" | "Amministratore" | "Verificatore" | "Redattore" | "Analista" | "Progettista" | "Programmatore";
 
 export type Rotation = {
 	/** first day in charge, YYYY-MM-DD */
@@ -68,7 +68,7 @@ export const rotations: Rotation[] = [
 	},
 	{
 		from: "2026-11-25",
-		to: "2026-12-8",
+		to: "2026-12-08",
 		roles: {
 			marameo0: "Verificatore",
 			gchomy: "Analista",
@@ -77,6 +77,20 @@ export const rotations: Rotation[] = [
 			giangrinovero: "Progettista",
 			FAnoFOUR: "Analista",
 			MrFreex: "Progettista",
+		},
+	},
+	{
+		// verbale interno del 07/12/2026
+		from: "2026-12-09",
+		to: "2026-12-22",
+		roles: {
+			marameo0: "Analista",
+			gchomy: "Programmatore",
+			monacolama: "Amministratore",
+			PGgabbo: "Progettista",
+			giangrinovero: "Responsabile",
+			FAnoFOUR: "Verificatore",
+			MrFreex: "Programmatore",
 		},
 	},
 ];
