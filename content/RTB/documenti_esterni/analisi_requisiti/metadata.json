@@ -1,0 +1,18 @@
+{
+	"title": "Analisi dei requisiti",
+	"description": "Analisi dei requisiti e casi d'uso relativa al capitolato C8 - Sonar",
+	"important": true,
+	"version": {
+		"version": "0.2.2",
+		"atTimestamp": "2026-12-01T20:24:41Z"
+	},
+	"createdAt": "2026-11-21T13:37:08Z",
+	"approved": {
+		"approvedAt": "2026-12-02T10:37:12Z",
+		"by": [
+			"marameo0"
+		],
+		"prLink": "https://github.com/GitHappens-Team/documents/pull/52",
+		"prNumber": 52
+	}
+}

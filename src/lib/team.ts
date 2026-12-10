@@ -67,16 +67,30 @@ export const rotations: Rotation[] = [
 		},
 	},
 	{
-		from: "2026-12-08",
+		from: "2026-11-25",
+		to: "2026-12-08",
+		roles: {
+			marameo0: "Verificatore",
+			gchomy: "Analista",
+			monacolama: "Analista",
+			PGgabbo: "Responsabile",
+			giangrinovero: "Progettista",
+			FAnoFOUR: "Analista",
+			MrFreex: "Progettista",
+		},
+	},
+	{
+		// verbale interno del 07/12/2026
+		from: "2026-12-09",
 		to: "2026-12-22",
 		roles: {
+			marameo0: "Analista",
+			gchomy: "Programmatore",
+			monacolama: "Amministratore",
+			PGgabbo: "Progettista",
 			giangrinovero: "Responsabile",
 			FAnoFOUR: "Verificatore",
-			monacolama: "Amministratore",
-			marameo0: "Analista",
-			PGgabbo: "Progettista",
 			MrFreex: "Programmatore",
-			gchomy: "Programmatore",
 		},
 	},
 ];
