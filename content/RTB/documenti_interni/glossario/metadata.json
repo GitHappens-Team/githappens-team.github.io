@@ -3,16 +3,17 @@
 	"description": "Glossario del gruppo Git Happens",
 	"important": true,
 	"version": {
-		"version": "0.1.0",
-		"atTimestamp": "2026-11-03T18:30:00Z"
+		"version": "0.2.0",
+		"atTimestamp": "2026-12-10T18:00:00Z"
 	},
 	"createdAt": "2026-12-04T20:07:42Z",
 	"approved": {
-		"approvedAt": "2026-12-04T19:34:22Z",
+		"approvedAt": "2026-12-14T14:07:38Z",
 		"by": [
-			"marameo0"
+			"PGgabbo",
+			"FAnoFOUR"
 		],
-		"prLink": "https://github.com/GitHappens-Team/documents/pull/53",
-		"prNumber": 53
+		"prLink": "https://github.com/GitHappens-Team/documents/pull/64",
+		"prNumber": 64
 	}
 }
