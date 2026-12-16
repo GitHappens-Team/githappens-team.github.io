@@ -3,16 +3,16 @@
 	"description": "Strategie di verifica, validazione, metriche di qualità e cruscotto di valutazione per il progetto Sonar",
 	"important": true,
 	"version": {
-		"version": "0.0.6",
-		"atTimestamp": "2026-12-09T00:00:00Z"
+		"version": "0.0.7",
+		"atTimestamp": "2026-12-14T00:00:00Z"
 	},
 	"createdAt": "2026-12-10T08:07:32Z",
 	"approved": {
-		"approvedAt": "2026-12-09T18:09:58Z",
+		"approvedAt": "2026-12-15T20:19:00Z",
 		"by": [
 			"FAnoFOUR"
 		],
-		"prLink": "https://github.com/GitHappens-Team/documents/pull/58",
-		"prNumber": 58
+		"prLink": "https://github.com/GitHappens-Team/documents/pull/65",
+		"prNumber": 65
 	}
 }
