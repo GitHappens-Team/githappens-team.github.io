@@ -3,15 +3,15 @@
 	"description": "Pianificazione e gestione delle attività per la realizzazione del progetto",
 	"createdAt": "2026-12-08T00:00:00Z",
 	"version": {
-		"version": "0.1.0",
-		"atTimestamp": "2026-12-08T00:00:00Z"
+		"version": "0.1.1",
+		"atTimestamp": "2026-12-14T00:00:00Z"
 	},
 	"approved": {
-		"approvedAt": "2026-12-09T21:49:08Z",
+		"approvedAt": "2026-12-14T17:38:19Z",
 		"by": [
-			"FAnoFOUR"
+			"PGgabbo"
 		],
-		"prLink": "https://github.com/GitHappens-Team/documents/pull/59",
-		"prNumber": 59
+		"prLink": "https://github.com/GitHappens-Team/documents/pull/67",
+		"prNumber": 67
 	}
 }
