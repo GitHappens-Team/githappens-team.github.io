@@ -3,16 +3,16 @@
 	"description": "Analisi dei requisiti e casi d'uso relativa al capitolato C8 - Sonar",
 	"important": true,
 	"version": {
-		"version": "0.4.0",
+		"version": "0.4.2",
 		"atTimestamp": "2026-12-14T09:45:48Z"
 	},
 	"createdAt": "2026-11-21T13:37:08Z",
 	"approved": {
-		"approvedAt": "2026-12-14T21:14:38Z",
+		"approvedAt": "2026-12-19T12:16:48Z",
 		"by": [
 			"FAnoFOUR"
 		],
-		"prLink": "https://github.com/GitHappens-Team/documents/pull/57",
-		"prNumber": 57
+		"prLink": "https://github.com/GitHappens-Team/documents/pull/71",
+		"prNumber": 71
 	}
 }
