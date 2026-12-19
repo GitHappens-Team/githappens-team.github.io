@@ -16,9 +16,9 @@ import path from "node:path";
 
 const PROJECTS = ["SWE", "C8"];
 const SPRINT_PROJECT = "C8";
-// review dates: RTB from the Piano di Progetto, PB from the capitolato's delivery target
+// review dates: RTB as decided by the team, PB from the capitolato's delivery target
 const MILESTONES = [
-	{ name: "RTB", date: "2027-01-15" },
+	{ name: "RTB", date: "2027-01-25" },
 	{ name: "PB", date: "2027-03-26" },
 ];
 
