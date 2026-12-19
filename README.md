@@ -27,6 +27,7 @@ _Per ogni dubbio fare riferimento al doc. di Norme di Progetto_
 | `npm run preview`  | Serve in locale la build presente in `dist/`                                          |
 | `npm run lint`     | Esegue il linting con [oxlint](https://oxc.rs/docs/guide/usage/linter)                |
 | `npm run manifest` | Rigenera solo `content/manifest.json`                                                 |
+| `npm run gantt`    | Genera `public/gantt.json` da Jira (servono le variabili `JIRA_*`, vedi sotto)        |
 
 In sviluppo `content/` è servita da Vite sotto `<base>/content`; in produzione viene copiata in `dist/content/` al termine della build.
 
@@ -36,7 +37,7 @@ In sviluppo `content/` è servita da Vite sotto `<base>/content`; in produzione 
 .
 ├── content/            # PDF, metadata.json e manifest.json (aggiornati dalla CI di `documents`)
 ├── public/             # asset statici (favicon)
-├── scripts/            # script di build (manifest, copia del contenuto)
+├── scripts/            # script di build (manifest, Gantt da Jira, copia del contenuto)
 ├── src/
 │   ├── components/     # componenti del sito (githappens/ e ui/ di shadcn)
 │   ├── lib/            # utilità, hook e mappa dei membri del team
@@ -70,6 +71,7 @@ I PDF fuori da una categoria vengono ignorati. Un `metadata.json` privo di `titl
 - barra di ricerca su titolo, descrizione e nomi;
 - evidenza dei documenti importanti e visualizzazione di versione, data di creazione e approvazione con riferimento alla PR;
 - etichette _new_ e _updated_ sui documenti aggiunti o aggiornati dall'ultima visita (basate su `localStorage`, nessun dato lascia il browser);
+- sezione _Pianificazione_ con i diagrammi di Gantt generati da Jira: vista complessiva (una riga per epic, con sprint, revisioni RTB/PB e giorno corrente) e vista per sprint (una riga per ticket, raggruppati per epic), ciascuna con barre pianificate ed effettive;
 - sezione del team, con mappa degli username GitHub verso i nomi reali in `src/lib/team.ts`.
 
 ### 6. Contribuzione
@@ -95,16 +97,45 @@ A ogni merge su `main` di `documents` il suo workflow _Build documenti_ (job `pu
 
 **I documenti rimossi da `documents` vengono rimossi anche da qui**: non modificare `content/` manualmente, le modifiche verrebbero sovrascritte.
 
+### Diagrammi di Gantt
+
+Lo script `scripts/build-gantt.mjs` legge gli spazi Jira `SWE` e `C8` tramite le API REST e scrive `public/gantt.json`, che Vite copia in `dist/` e il sito legge a runtime (`<base>/gantt.json`). Il file è generato e **non va committato** (è in `.gitignore`).
+
+Per ogni ticket:
+
+- **pianificato**: da _Start date_ a _Due date_ (senza _Start date_ si usa la data di creazione; senza _Due date_ la barra non c'è e il ticket risulta "non pianificato");
+- **effettivo**: dal primo passaggio a uno stato "in corso" al passaggio a uno stato "completato", ricavati dallo storico del ticket (si usano le categorie di stato di Jira, non i nomi);
+- **sprint**: i ticket `C8` usano il campo _Sprint_; quelli di `SWE` (Kanban) vengono assegnati allo sprint `C8` in cui cade la loro data di riferimento (_Start date_, altrimenti inizio effettivo, altrimenti creazione).
+
+Le sotto-attività sono escluse. Le date delle revisioni RTB e PB sono nella costante `MILESTONES` dello script.
+
+Lo script richiede tre variabili d'ambiente, configurate come _secret_ del repository (_Settings → Secrets and variables → Actions_):
+
+| Variabile        | Valore                                                 |
+| ---------------- | ------------------------------------------------------ |
+| `JIRA_BASE_URL`  | indirizzo del sito Jira, e.g. `https://<sito>.atlassian.net` |
+| `JIRA_EMAIL`     | email dell'account Atlassian che ha generato il token  |
+| `JIRA_API_TOKEN` | token API dell'account (scade: va rinnovato)           |
+
+Senza le variabili lo script stampa un _warning_ e non genera nulla: la build passa e la sezione mostra "non ancora disponibili". Se le variabili ci sono ma Jira risponde con un errore, lo script fallisce e con lui il deploy, così resta online l'ultima versione pubblicata.
+
+In locale copiare `.env.example` in `.env.local` (ignorato da git), compilarlo ed eseguire:
+
+```bash
+node --env-file=.env.local scripts/build-gantt.mjs
+```
+
 ### Deploy
 
-Il workflow `.github/workflows/pages.yml` (nome: _Deploy to GitHub Pages_) si attiva a ogni `push` su `main` e manualmente (`workflow_dispatch`). Se arrivano più esecuzioni ravvicinate, quella in corso viene annullata a favore dell'ultima. È composto da due job in sequenza: `build` e `deploy`.
+Il workflow `.github/workflows/pages.yml` (nome: _Deploy to GitHub Pages_) si attiva a ogni `push` su `main`, ogni giorno alle 5:00 UTC (`schedule`, per aggiornare i diagrammi di Gantt) e manualmente (`workflow_dispatch`). Se arrivano più esecuzioni ravvicinate, quella in corso viene annullata a favore dell'ultima. È composto da due job in sequenza: `build` e `deploy`.
 
 #### Job `build`
 
 1. Checkout, installazione di Node.js 24 e `npm ci` (con cache di npm);
 2. recupero dell'URL di GitHub Pages con `actions/configure-pages` e calcolo del percorso base (`BASE_PATH`), necessario perché un project site è servito da `/<nome-repository>/`;
-3. `npm run build` con `BASE_PATH` impostato;
-4. caricamento della cartella `dist` come _artifact_ di Pages.
+3. `npm run gantt` con i _secret_ `JIRA_*` (vedi [Diagrammi di Gantt](#diagrammi-di-gantt));
+4. `npm run build` con `BASE_PATH` impostato;
+5. caricamento della cartella `dist` come _artifact_ di Pages.
 
 #### Job `deploy`
 
@@ -115,5 +146,7 @@ Si esegue solo dopo un `build` riuscito e pubblica l'artifact sull'ambiente `git
 - **Un documento non compare nel sito**: verificare che la PR in `documents` sia stata mergeata su `main`, che il job `publish` sia riuscito e che il PDF e il relativo `metadata.json` siano presenti in `content/`.
 - **Il documento compare senza titolo, versione o approvazione**: il `metadata.json` manca o non è valido (il titolo è obbligatorio); controllare i _warning_ di `npm run manifest`.
 - **Link o PDF non funzionanti dopo il deploy**: verificare che `BASE_PATH` corrisponda al percorso del sito (in locale è `/`); in CI è calcolato in automatico.
+- **I diagrammi di Gantt non compaiono o sono vecchi**: controllare lo step _Gantt from Jira_ del deploy. Un _warning_ indica _secret_ mancanti, un `401` un token scaduto o revocato (generarne uno nuovo e aggiornare `JIRA_API_TOKEN`). Per aggiornarli subito lanciare il workflow a mano.
+- **Un ticket non ha la barra pianificata**: mancano _Due date_ (e _Start date_) su Jira.
 - **La build fallisce**: riprodurre in locale con `npm run build`, partendo dal primo errore di TypeScript o di Vite.
 - **Il deploy non parte**: verificare che GitHub Pages sia abilitato con sorgente _GitHub Actions_ (_Settings → Pages_); servono permessi di amministrazione.
