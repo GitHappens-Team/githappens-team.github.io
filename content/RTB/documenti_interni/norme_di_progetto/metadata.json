@@ -3,16 +3,16 @@
 	"description": "",
 	"important": true,
 	"version": {
-		"version": "0.1.4",
-		"atTimestamp": "2026-12-09T00:00:00Z"
+		"version": "0.1.5",
+		"atTimestamp": "2026-12-17T00:00:00Z"
 	},
 	"createdAt": "2026-11-22T10:12:07Z",
 	"approved": {
-		"approvedAt": "2026-12-14T09:08:29Z",
+		"approvedAt": "2026-12-21T15:07:27Z",
 		"by": [
 			"FAnoFOUR"
 		],
-		"prLink": "https://github.com/GitHappens-Team/documents/pull/61",
-		"prNumber": 61
+		"prLink": "https://github.com/GitHappens-Team/documents/pull/69",
+		"prNumber": 69
 	}
 }
