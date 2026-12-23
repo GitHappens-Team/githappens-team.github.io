@@ -11,6 +11,9 @@ export default function Navigation() {
 					<a href="#docs">Documenti</a>
 				</Button>
 				<Button asChild variant="link">
+					<a href="#pianificazione">Pianificazione</a>
+				</Button>
+				<Button asChild variant="link">
 					<a href="#team">Team</a>
 				</Button>
 				<Button asChild>

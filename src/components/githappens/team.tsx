@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { dayNumber, formatDate, todayNumber } from "@/lib/dates";
 import { rotations, team, type Role, type Rotation } from "@/lib/team";
 import { ChevronLeftIcon, ChevronRightIcon } from "../icons";
 import { Button } from "../ui/button";
@@ -7,15 +8,6 @@ import { Button } from "../ui/button";
 type Status = "past" | "current" | "future";
 
 const statusLabel: Record<Status, string> = { past: "Conclusa", current: "In corso", future: "In programma" };
-
-// "2026-10-16" -> days since epoch, so dates compare without timezone drift
-const dayNumber = (iso: string) => {
-	const [y, m, d] = iso.split("-").map(Number);
-	return Date.UTC(y, m - 1, d) / 86_400_000;
-};
-
-const formatDate = (iso: string, month: "long" | "short") =>
-	new Date(dayNumber(iso) * 86_400_000).toLocaleDateString("it-IT", { day: "numeric", month, timeZone: "UTC" });
 
 function statusOf(rotation: Rotation, today: number): Status {
 	if (today >= dayNumber(rotation.to)) return "past";
@@ -275,10 +267,7 @@ function RoleTree({ rotation }: { rotation: Rotation }) {
 }
 
 export default function Team() {
-	const [today] = useState(() => {
-		const now = new Date();
-		return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000;
-	});
+	const [today] = useState(todayNumber);
 	const [selected, setSelected] = useState(() => initialRotation(today));
 
 	return (

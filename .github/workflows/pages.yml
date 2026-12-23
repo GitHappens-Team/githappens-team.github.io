@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # daily redeploy, so the Gantt charts follow Jira
+  schedule:
+    - cron: "0 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,13 @@ jobs:
       - run: npm ci
       - id: pages
         uses: actions/configure-pages@v5
+      - name: Gantt from Jira
+        # skipped (with a warning) if the secrets are not set
+        run: npm run gantt
+        env:
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
       - name: Build
         # Project sites live under /<repo>/; derive it from the Pages URL.
         run: BASE_PATH="$(node -p "new URL('${{ steps.pages.outputs.base_url }}').pathname.replace(/\/?$/, '/')")" npm run build
