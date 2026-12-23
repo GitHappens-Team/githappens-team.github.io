@@ -8,7 +8,8 @@
     "build": "npm run manifest && tsc -b && vite build && node scripts/copy-content.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "manifest": "node scripts/build-manifest.mjs"
+    "manifest": "node scripts/build-manifest.mjs",
+    "gantt": "node scripts/build-gantt.mjs"
   },
   "dependencies": {
     "@fontsource-variable/league-spartan": "^5.3.0",
