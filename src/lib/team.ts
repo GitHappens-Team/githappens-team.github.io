@@ -93,4 +93,18 @@ export const rotations: Rotation[] = [
 			MrFreex: "Programmatore",
 		},
 	},
+	{
+		// verbale interno del 22/12/2026
+		from: "2026-12-22",
+		to: "2027-01-06",
+		roles: {
+			marameo0: "Verificatore",
+			gchomy: "Responsabile",
+			monacolama: "Programmatore",
+			PGgabbo: "Verificatore",
+			giangrinovero: "Analista",
+			FAnoFOUR: "Programmatore",
+			MrFreex: "Analista",
+		},
+	},
 ];
