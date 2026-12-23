@@ -110,6 +110,10 @@ Il workflow `.github/workflows/pages.yml` (nome: _Deploy to GitHub Pages_) si at
 
 Si esegue solo dopo un `build` riuscito e pubblica l'artifact sull'ambiente `github-pages` con `actions/deploy-pages`.
 
+### Controlli sulle PR
+
+Il workflow `.github/workflows/ci.yml` (nome: _CI_) si attiva a ogni PR verso `main` ed esegue `npm ci`, `npm run lint` e `npm run build` nel job `build`. La regola di protezione di `main` richiede che questo check sia verde per poter fare il merge, oltre ad almeno un'approvazione. Non usa i _secret_ Jira e non pubblica nulla.
+
 ### In caso di problemi
 
 - **Un documento non compare nel sito**: verificare che la PR in `documents` sia stata mergeata su `main`, che il job `publish` sia riuscito e che il PDF e il relativo `metadata.json` siano presenti in `content/`.
